@@ -1,151 +1,96 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TRI CHECKER | مولد وفاحص يوزرات تيك توك</title>
-    <style>
-        :root {
-            --bg-main: #08080a;
-            --bg-card: #121216;
-            --bg-input: #1a1a20;
-            --red-primary: #e50914;
-            --red-glow: rgba(229, 9, 20, 0.4);
-            --red-dark: #990008;
-            --text-main: #ffffff;
-            --text-muted: #8e8e93;
-            --border-color: #27272f;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            min-height: 100vh;
-            padding: 20px 16px 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 480px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 24px;
-            padding: 10px 0;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: linear-gradient(135deg, #ffffff 30%, var(--red-primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 25px var(--red-glow);
-        }
-
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 13px;
-            margin-top: 6px;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-            margin-bottom: 18px;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #d1d1d6;
-            margin-bottom: 8px;
-        }
-
-        .segmented {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            background: var(--bg-input);
-            padding: 5px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-        }
-
-        .seg-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 12px;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .seg-btn.active {
-            background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
-            color: #fff;
-            box-shadow: 0 4px 12px var(--red-glow);
-        }
-
-        select {
-            width: 100%;
-            background: var(--bg-input);
-            color: #fff;
-            border: 1px solid var(--border-color);
-            padding: 13px 14px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            outline: none;
-            appearance: none;
-        }
-
-        .checkbox-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--bg-input);
-            padding: 12px 14px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 18px;
-        }
-
-        .checkbox-row span {
-            font-size: 13px;
-            color: #e5e5ea;
-        }
-
-        input[type="checkbox"] {
-            accent-color: var(--red-primary);
-            width: 20px;
-            height: 20px;
-        }
-
-        .btn-primary {
-            width: 100%;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TRI CHECKER</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{background:#08080a;color:#fff;padding:24px 16px;display:flex;justify-content:center}
+.container{width:100%;max-width:460px}
+header{text-align:center;margin-bottom:24px}
+.logo{font-size:30px;font-weight:900;color:#e50914;letter-spacing:2px}
+.subtitle{color:#8e8e93;font-size:13px;margin-top:4px}
+.card{background:#121216;border:1px solid #27272f;border-radius:16px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:13px;color:#d1d1d6;margin-bottom:8px;font-weight:600}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.seg-btn{background:#1a1a20;border:1px solid #27272f;color:#8e8e93;padding:12px;border-radius:10px;font-weight:700;cursor:pointer}
+.seg-btn.active{background:#e50914;color:#fff;border-color:#e50914}
+select{width:100%;background:#1a1a20;color:#fff;border:1px solid #27272f;padding:12px;border-radius:10px;font-size:15px;margin-bottom:16px}
+.checkbox-row{display:flex;justify-content:space-between;align-items:center;background:#1a1a20;padding:12px;border-radius:10px;margin-bottom:16px;font-size:13px}
+.btn-primary{width:100%;background:#e50914;color:#fff;border:none;padding:15px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
+.results-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.badge{background:rgba(229,9,20,0.2);color:#ff453a;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.btn-copy-all{background:#2c2c35;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600}
+.list-container{max-height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.user-item{display:flex;justify-content:space-between;align-items:center;background:#1a1a20;padding:10px 14px;border-radius:10px;border:1px solid #27272f}
+.username-text{font-family:monospace;font-size:16px;font-weight:700;direction:ltr}
+.item-actions{display:flex;gap:6px}
+.btn-mini{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;border:none}
+.btn-copy{background:#2c2c35;color:#fff}
+.btn-check{background:#e50914;color:#fff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e50914;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;display:none}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">TRI CHECKER</div>
+<div class="subtitle">مولّد وفاحص أسماء مستخدمي TikTok</div>
+</header>
+<div class="card">
+<label>طول اسم المستخدم</label>
+<div class="segmented">
+<button class="seg-btn active" id="btn3" onclick="setLength(3)">ثلاثي (3)</button>
+<button class="seg-btn" id="btn4" onclick="setLength(4)">رباعي (4)</button>
+</div>
+<label>العدد المطلوب</label>
+<select id="countSelect">
+<option value="1000">1,000 اسم</option>
+<option value="2500">2,500 اسم</option>
+<option value="5000">5,000 اسم</option>
+<option value="10000">10,000 اسم</option>
+</select>
+<div class="checkbox-row">
+<span>تضمين أرقام ونقطة (0-9 & .)</span>
+<input type="checkbox" id="includeNumbers" checked style="width:20px;height:20px;accent-color:#e50914;">
+</div>
+<button class="btn-primary" onclick="generateUsernames()">⚡ توليد الأسماء</button>
+</div>
+<div class="card" id="resultsCard" style="display:none;">
+<div class="results-header">
+<span class="badge" id="countBadge">0 اسم</span>
+<button class="btn-copy-all" onclick="copyAll()">📋 نسخ الكل</button>
+</div>
+<div class="list-container" id="listContainer"></div>
+</div>
+</div>
+<div class="toast" id="toast">تم النسخ!</div>
+<script>
+let selectedLength=3,generatedList=[];
+function setLength(len){selectedLength=len;document.getElementById('btn3').classList.toggle('active',len===3);document.getElementById('btn4').classList.toggle('active',len===4)}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+function generateUsernames(){
+const count=parseInt(document.getElementById('countSelect').value),useNum=document.getElementById('includeNumbers').checked,letters="abcdefghijklmnopqrstuvwxyz",pool=useNum?letters+"0123456789._":letters,edgePool=useNum?letters+"0123456789_":letters,set=new Set();
+let tries=0;
+while(set.size<count&&tries<count*15){
+tries++;let name="";
+for(let i=0;i<selectedLength;i++){const p=(i===0||i===selectedLength-1)?edgePool:pool;name+=p.charAt(Math.floor(Math.random()*p.length))}
+if(!name.includes(".."))set.add(name)
+}
+generatedList=Array.from(set);
+document.getElementById('resultsCard').style.display='block';
+document.getElementById('countBadge').textContent=generatedList.length.toLocaleString()+" اسم";
+const container=document.getElementById('listContainer');container.innerHTML='';
+const limit=Math.min(generatedList.length,300);
+for(let i=0;i<limit;i++){
+const u=generatedList[i],div=document.createElement('div');div.className='user-item';
+div.innerHTML=`<span class="username-text">@${u}</span><div class="item-actions"><button class="btn-mini btn-copy" onclick="copyOne('${u}')">نسخ</button><a class="btn-mini btn-check" href="https://www.tiktok.com/@${u}" target="_blank">فحص</a></div>`;
+container.appendChild(div)
+}
+}
+function copyOne(u){navigator.clipboard.writeText(u);showToast("تم نسخ: "+u)}
+function copyAll(){navigator.clipboard.writeText(generatedList.join('\n'));showToast("تم نسخ الكل!")}
+</script>
+</body>
+</html>
