@@ -47,13 +47,14 @@ flex-direction:column;gap:8px}
 .item{display:flex;justify-content:space-between;align-items:center;
 background:#1a1a20;padding:10px 12px;border-radius:10px;
 border:1px solid #27272f}
-.item.avail{border-color:#28a745;background:rgba(40,167,69,0.1)}
-.item.taken{opacity:0.55;border-color:#3a1c1e}
+.item.avail{border-color:#28a745;background:rgba(40,167,69,0.12)}
+.item.taken{opacity:0.5;border-color:#3a1c1e}
+.item.unk{border-color:#665200;background:rgba(255,214,10,0.06)}
 .li{display:flex;align-items:center;gap:8px}
 .dot{width:9px;height:9px;border-radius:50%;background:#636366}
 .dot.avail{background:#30d158}
 .dot.taken{background:#ff453a}
-.dot.chk{background:#ffd60a}
+.dot.unk,.dot.chk{background:#ffd60a}
 .utxt{font-family:monospace;font-size:15px;font-weight:700;
 direction:ltr}
 .actb{display:flex;gap:5px}
@@ -70,7 +71,7 @@ font-size:13px;display:none}
 <div class="box">
 <div class="head">
 <div class="logo">TRI CHECKER</div>
-<div class="sub">مولّد وفاحص أسماء TikTok التلقائي</div>
+<div class="sub">مولّد وفاحص أسماء TikTok الدقيق</div>
 </div>
 <div class="card">
 <label>طول اسم المستخدم</label>
@@ -78,11 +79,11 @@ font-size:13px;display:none}
 <button class="sbtn act" id="b3" onclick="sLen(3)">ثلاثي (3)</button>
 <button class="sbtn" id="b4" onclick="sLen(4)">رباعي (4)</button>
 </div>
-<label>عدد الأسماء</label>
+<label>عدد الأسماء (يفضل 50 لتجنب حظر تيك توك)</label>
 <select id="cnt">
-<option value="50">50 اسم (سريع)</option>
+<option value="30">30 اسم (أدق فحص)</option>
+<option value="50">50 اسم</option>
 <option value="100">100 اسم</option>
-<option value="500">500 اسم</option>
 </select>
 <div class="chk">
 <span>تضمين أرقام ونقطة (0-9 & .)</span>
@@ -90,7 +91,7 @@ font-size:13px;display:none}
 </div>
 <div class="brow">
 <button class="b1" onclick="gen()">⚡ توليد</button>
-<button class="b2" id="abtn" onclick="tog()">🔍 فحص تلقائي</button>
+<button class="b2" id="abtn" onclick="tog()">🔍 فحص دقيق</button>
 </div>
 </div>
 <div class="card" id="rc" style="display:none">
@@ -98,9 +99,9 @@ font-size:13px;display:none}
 <button class="tbtn act" id="ta" onclick="sFil('all')">
 الكل (<span id="ca">0</span>)</button>
 <button class="tbtn" id="tv" onclick="sFil('avail')">
-المتاح 🟢 (<span id="cv">0</span>)</button>
+متاح 🟢 (<span id="cv">0</span>)</button>
 <button class="tbtn" id="tt" onclick="sFil('taken')">
-المأخوذ 🔴 (<span id="ct">0</span>)</button>
+مأخوذ 🔴 (<span id="ct">0</span>)</button>
 </div>
 <div class="rh">
 <span class="st" id="st">جاهز للفحص</span>
@@ -141,7 +142,7 @@ function gen(){
   arr=Array.from(s).map(x=>({u:x,st:'pen'}));
   idx=0;
   document.getElementById('rc').style.display='block';
-  document.getElementById('st').textContent='اضغط فحص تلقائي';
+  document.getElementById('st').textContent='اضغط فحص دقيق للبدء';
   upd();ren();
 }
 function sFil(f){
@@ -162,9 +163,9 @@ function ren(){
   let box=document.getElementById('lst');
   box.innerHTML='';
   let f=arr.filter(x=>fil==='all'?true:x.st===fil);
-  f.slice(0,200).forEach(o=>{
+  f.forEach(o=>{
     let d=document.createElement('div');
-    d.className='item '+(o.st==='avail'?'avail':o.st==='taken'?'taken':'');
+    d.className='item '+o.st;
     d.innerHTML='<div class="li"><span class="dot '+o.st+'"></span>'+
       '<span class="utxt">@'+o.u+'</span></div>'+
       '<div class="actb"><button class="bm mc" onclick="cpy1(\''+
@@ -176,27 +177,30 @@ function ren(){
 }
 async function chk1(u){
   try{
-    let r=await fetch('https://www.tiktok.com/oembed?url='+
-      'https://www.tiktok.com/@'+u);
-    if(r.status===200)return 'taken';
-    if(r.status===404||r.status===400)return 'avail';
-  }catch(e){}
-  try{
+    let url='https://www.tiktok.com/@'+u;
     let p=await fetch('https://api.allorigins.win/get?url='+
-      encodeURIComponent('https://www.tiktok.com/@'+u));
+      encodeURIComponent(url)+'&t='+Date.now());
     let j=await p.json();
     if(j&&j.contents){
-      if(j.contents.includes('10202')||
-         j.contents.includes("Couldn't find"))return 'avail';
-      return 'taken';
+      let h=j.contents;
+      if(h.includes('"statusCode":10202')||
+         h.includes('"statusCode": 10202')||
+         h.includes("Couldn't find this account")){
+        return 'avail';
+      }
+      if(h.includes('"uniqueId":"'+u+'"')||
+         h.includes('"secUid":')||
+         h.includes('"statusCode":0')){
+        return 'taken';
+      }
     }
   }catch(e){}
-  return 'avail';
+  return 'unk';
 }
 function stp(){
   run=false;
   let b=document.getElementById('abtn');
-  b.textContent='🔍 فحص تلقائي';
+  b.textContent='🔍 فحص دقيق';
   b.className='b2';
 }
 async function tog(){
@@ -218,7 +222,7 @@ async function tog(){
     ren();
     c.st=await chk1(c.u);
     idx++;upd();ren();
-    await new Promise(r=>setTimeout(r,350));
+    await new Promise(r=>setTimeout(r,800));
   }
   if(idx>=arr.length){
     stp();
