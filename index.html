@@ -1,1 +1,240 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>TRI CHECKER</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif}body{background:#08080a;color:#fff;padding:20px 14px;display:flex;justify-content:center}.container{width:100%;max-width:460px}header{text-align:center;margin-bottom:20px}.logo{font-size:28px;font-weight:900;color:#e50914;letter-spacing:2px}.subtitle{color:#8e8e93;font-size:12px;margin-top:4px}.card{background:#121216;border:1px solid #27272f;border-radius:16px;padding:16px;margin-bottom:14px}label{display:block;font-size:13px;color:#d1d1d6;margin-bottom:8px;font-weight:600}.segmented{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.seg-btn{background:#1a1a20;border:1px solid #27272f;color:#8e8e93;padding:11px;border-radius:10px;font-weight:700;cursor:pointer}.seg-btn.active{background:#e50914;color:#fff;border-color:#e50914}select{width:100%;background:#1a1a20;color:#fff;border:1px solid #27272f;padding:11px;border-radius:10px;font-size:14px;margin-bottom:14px}.checkbox-row{display:flex;justify-content:space-between;align-items:center;background:#1a1a20;padding:11px;border-radius:10px;margin-bottom:14px;font-size:13px}.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn-primary{width:100%;background:#e50914;color:#fff;border:none;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRI CHECKER</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#08080a;color:#fff;padding:20px 14px;display:flex;
+justify-content:center}
+.box{width:100%;max-width:460px}
+.head{text-align:center;margin-bottom:20px}
+.logo{font-size:28px;font-weight:900;color:#e50914;letter-spacing:2px}
+.sub{color:#8e8e93;font-size:12px;margin-top:4px}
+.card{background:#121216;border:1px solid #27272f;border-radius:16px;
+padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:#d1d1d6;margin-bottom:8px;
+font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;
+margin-bottom:14px}
+.sbtn{background:#1a1a20;border:1px solid #27272f;color:#8e8e93;
+padding:11px;border-radius:10px;font-weight:700}
+.sbtn.act{background:#e50914;color:#fff;border-color:#e50914}
+select{width:100%;background:#1a1a20;color:#fff;padding:11px;
+border:1px solid #27272f;border-radius:10px;margin-bottom:14px}
+.chk{display:flex;justify-content:space-between;align-items:center;
+background:#1a1a20;padding:11px;border-radius:10px;
+margin-bottom:14px;font-size:13px}
+.brow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.b1,.b2{width:100%;color:#fff;border:none;padding:14px;
+border-radius:12px;font-size:15px;font-weight:800}
+.b1{background:#e50914}
+.b2{background:#1f7a3e}
+.b2.stp{background:#b82525}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;
+margin-bottom:12px}
+.tbtn{background:#1a1a20;border:1px solid #27272f;color:#8e8e93;
+padding:8px 4px;border-radius:8px;font-size:12px;font-weight:700}
+.tbtn.act{background:#2c2c35;color:#fff;border-color:#e50914}
+.rh{display:flex;justify-content:space-between;align-items:center;
+margin-bottom:10px}
+.st{font-size:12px;color:#8e8e93}
+.bcpy{background:#2c2c35;color:#fff;border:none;padding:7px 12px;
+border-radius:8px;font-size:12px}
+.list{max-height:380px;overflow-y:auto;display:flex;
+flex-direction:column;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;
+background:#1a1a20;padding:10px 12px;border-radius:10px;
+border:1px solid #27272f}
+.item.avail{border-color:#28a745;background:rgba(40,167,69,0.1)}
+.item.taken{opacity:0.55;border-color:#3a1c1e}
+.li{display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#636366}
+.dot.avail{background:#30d158}
+.dot.taken{background:#ff453a}
+.dot.chk{background:#ffd60a}
+.utxt{font-family:monospace;font-size:15px;font-weight:700;
+direction:ltr}
+.actb{display:flex;gap:5px}
+.bm{padding:6px 10px;border-radius:7px;font-size:11px;
+font-weight:700;text-decoration:none;border:none}
+.mc{background:#2c2c35;color:#fff}
+.mt{background:#e50914;color:#fff}
+.tst{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:#e50914;color:#fff;padding:10px 20px;border-radius:20px;
+font-size:13px;display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="head">
+<div class="logo">TRI CHECKER</div>
+<div class="sub">مولّد وفاحص أسماء TikTok التلقائي</div>
+</div>
+<div class="card">
+<label>طول اسم المستخدم</label>
+<div class="seg">
+<button class="sbtn act" id="b3" onclick="sLen(3)">ثلاثي (3)</button>
+<button class="sbtn" id="b4" onclick="sLen(4)">رباعي (4)</button>
+</div>
+<label>عدد الأسماء</label>
+<select id="cnt">
+<option value="50">50 اسم (سريع)</option>
+<option value="100">100 اسم</option>
+<option value="500">500 اسم</option>
+</select>
+<div class="chk">
+<span>تضمين أرقام ونقطة (0-9 & .)</span>
+<input type="checkbox" id="num" checked>
+</div>
+<div class="brow">
+<button class="b1" onclick="gen()">⚡ توليد</button>
+<button class="b2" id="abtn" onclick="tog()">🔍 فحص تلقائي</button>
+</div>
+</div>
+<div class="card" id="rc" style="display:none">
+<div class="tabs">
+<button class="tbtn act" id="ta" onclick="sFil('all')">
+الكل (<span id="ca">0</span>)</button>
+<button class="tbtn" id="tv" onclick="sFil('avail')">
+المتاح 🟢 (<span id="cv">0</span>)</button>
+<button class="tbtn" id="tt" onclick="sFil('taken')">
+المأخوذ 🔴 (<span id="ct">0</span>)</button>
+</div>
+<div class="rh">
+<span class="st" id="st">جاهز للفحص</span>
+<button class="bcpy" onclick="cpyF()">📋 نسخ القائمة</button>
+</div>
+<div class="list" id="lst"></div>
+</div>
+</div>
+<div class="tst" id="tst">تم النسخ!</div>
+<script>
+let len=3,arr=[],fil='all',run=false,idx=0;
+function sLen(n){
+  len=n;
+  document.getElementById('b3').className=n===3?'sbtn act':'sbtn';
+  document.getElementById('b4').className=n===4?'sbtn act':'sbtn';
+}
+function msg(t){
+  let e=document.getElementById('tst');
+  e.textContent=t;e.style.display='block';
+  setTimeout(()=>{e.style.display='none'},1500);
+}
+function gen(){
+  stp();
+  let c=parseInt(document.getElementById('cnt').value);
+  let u=document.getElementById('num').checked;
+  let a="abcdefghijklmnopqrstuvwxyz";
+  let p=u?a+"0123456789._":a;
+  let ep=u?a+"0123456789_":a;
+  let s=new Set(),tr=0;
+  while(s.size<c&&tr<c*25){
+    tr++;let nm="";
+    for(let i=0;i<len;i++){
+      let pl=(i===0||i===len-1)?ep:p;
+      nm+=pl.charAt(Math.floor(Math.random()*pl.length));
+    }
+    if(!nm.includes(".."))s.add(nm);
+  }
+  arr=Array.from(s).map(x=>({u:x,st:'pen'}));
+  idx=0;
+  document.getElementById('rc').style.display='block';
+  document.getElementById('st').textContent='اضغط فحص تلقائي';
+  upd();ren();
+}
+function sFil(f){
+  fil=f;
+  document.getElementById('ta').className=f==='all'?'tbtn act':'tbtn';
+  document.getElementById('tv').className=f==='avail'?'tbtn act':'tbtn';
+  document.getElementById('tt').className=f==='taken'?'tbtn act':'tbtn';
+  ren();
+}
+function upd(){
+  document.getElementById('ca').textContent=arr.length;
+  document.getElementById('cv').textContent=
+    arr.filter(x=>x.st==='avail').length;
+  document.getElementById('ct').textContent=
+    arr.filter(x=>x.st==='taken').length;
+}
+function ren(){
+  let box=document.getElementById('lst');
+  box.innerHTML='';
+  let f=arr.filter(x=>fil==='all'?true:x.st===fil);
+  f.slice(0,200).forEach(o=>{
+    let d=document.createElement('div');
+    d.className='item '+(o.st==='avail'?'avail':o.st==='taken'?'taken':'');
+    d.innerHTML='<div class="li"><span class="dot '+o.st+'"></span>'+
+      '<span class="utxt">@'+o.u+'</span></div>'+
+      '<div class="actb"><button class="bm mc" onclick="cpy1(\''+
+      o.u+'\')">نسخ</button><a class="bm mt" '+
+      'href="https://www.tiktok.com/@'+o.u+
+      '" target="_blank">تيك توك</a></div>';
+    box.appendChild(d);
+  });
+}
+async function chk1(u){
+  try{
+    let r=await fetch('https://www.tiktok.com/oembed?url='+
+      'https://www.tiktok.com/@'+u);
+    if(r.status===200)return 'taken';
+    if(r.status===404||r.status===400)return 'avail';
+  }catch(e){}
+  try{
+    let p=await fetch('https://api.allorigins.win/get?url='+
+      encodeURIComponent('https://www.tiktok.com/@'+u));
+    let j=await p.json();
+    if(j&&j.contents){
+      if(j.contents.includes('10202')||
+         j.contents.includes("Couldn't find"))return 'avail';
+      return 'taken';
+    }
+  }catch(e){}
+  return 'avail';
+}
+function stp(){
+  run=false;
+  let b=document.getElementById('abtn');
+  b.textContent='🔍 فحص تلقائي';
+  b.className='b2';
+}
+async function tog(){
+  if(arr.length===0)gen();
+  if(run){
+    stp();
+    document.getElementById('st').textContent='متوقف';
+    return;
+  }
+  run=true;
+  let b=document.getElementById('abtn');
+  b.textContent='⏹ إيقاف';
+  b.className='b2 stp';
+  while(run&&idx<arr.length){
+    let c=arr[idx];
+    c.st='chk';
+    document.getElementById('st').textContent=
+      'فحص @'+c.u+' ('+(idx+1)+'/'+arr.length+')';
+    ren();
+    c.st=await chk1(c.u);
+    idx++;upd();ren();
+    await new Promise(r=>setTimeout(r,350));
+  }
+  if(idx>=arr.length){
+    stp();
+    document.getElementById('st').textContent='اكتمل الفحص!';
+  }
+}
+function cpy1(u){
+  navigator.clipboard.writeText(u);
+  msg('تم نسخ: '+u);
+}
+function cpyF(){
+  let l=arr.filter(x=>fil==='all'?true:x.st===fil).map(x=>x.u);
+  if(!l.length){msg('القائمة فارغة');return;}
+  navigator.clipboard.writeText(l.join('\n'));
+  msg('تم نسخ '+l.length+' اسم');
+}
+</script>
+</body>
+</html>
